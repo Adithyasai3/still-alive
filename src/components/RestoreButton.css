@@ -1,0 +1,13 @@
+.restore-container {
+  margin-top: 1rem;
+}
+
+.restore-btn {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  opacity: 0.8;
+}
+
+.restore-btn:hover {
+  opacity: 1;
+}

@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Fira+Code:wght@300..700&display=swap');
+
+:root {
+  --bg-color: #0b0f0b;
+  --surface-color: #121912;
+  --text-primary: #33ff33;
+  --text-amber: #ffaa00;
+  --text-red: #ff3333;
+  --border-color: #1f331f;
+  --highlight-color: rgba(51, 255, 51, 0.1);
+  --font-terminal: 'VT323', monospace;
+  --font-mono: 'Fira Code', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* CRT Scanline Effect */
+body::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  ),
+  linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Common Components Styles */
+button {
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  border: 1px solid var(--text-primary);
+  font-family: var(--font-terminal);
+  font-size: 1.2rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+button:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-color);
+  box-shadow: 0 0 10px var(--text-primary);
+}
+
+.warning-btn {
+  border-color: var(--text-red);
+  color: var(--text-red);
+}
+
+.warning-btn:hover {
+  background-color: var(--text-red);
+  color: var(--bg-color);
+  box-shadow: 0 0 10px var(--text-red);
+}
+
+.amber-btn {
+  border-color: var(--text-amber);
+  color: var(--text-amber);
+}
+
+.amber-btn:hover {
+  background-color: var(--text-amber);
+  color: var(--bg-color);
+  box-shadow: 0 0 10px var(--text-amber);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-primary);
+}
